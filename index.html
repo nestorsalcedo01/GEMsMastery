@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Interactivo: Dominando el Ecosistema Gemini</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony (Warm Neutrals with Teal/Orange Accent) -->
+    <!-- Application Structure Plan: A single-page scrolling application with a sticky navigation bar, designed as an interactive learning path. The structure prioritizes a task-oriented flow (Ecosystem Overview -> Model Comparison -> Learning Workflow -> Skill Deep Dive -> Self-Assessment) over a direct replication of the report's chapters. This is chosen to make the dense information more engaging, digestible, and actionable for a developer audience. Key interactions include a dynamic chart-based model comparator and an accordion for prompt patterns. -->
+    <!-- Visualization & Content Choices: Report Info: Table 1.1 Model Comparison -> Goal: Compare cost/performance -> Viz: Interactive Grouped Bar Chart -> Interaction: User clicks model buttons to highlight data and show detailed text -> Justification: More dynamic and engaging than a static table, facilitates quick comparison. Library: Chart.js (Canvas). Report Info: Prompting Patterns -> Goal: Organize complex techniques -> Presentation: Accordion UI -> Interaction: Click to expand/collapse -> Justification: Prevents information overload, allows user to focus on one concept at a time. Method: HTML/Tailwind + JS. Report Info: Development Workflow -> Goal: Show process -> Presentation: Vertical Stepped Diagram -> Interaction: Static visual guide -> Justification: Clearly illustrates the recommended sequence of actions. Method: HTML/Tailwind. CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfcfb;
+            color: #3d3d3d;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 50vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 450px;
+            }
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #f97316;
+            transform: translateY(-2px);
+        }
+        .step-marker {
+            transition: all 0.3s ease;
+        }
+        .step:hover .step-marker {
+            background-color: #f97316;
+            color: white;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg shadow-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="font-bold text-xl text-orange-600">GEMs Mastery</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#ecosistema" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-stone-600">Ecosistema</a>
+                        <a href="#comparador" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-stone-600">Modelos</a>
+                        <a href="#ruta" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-stone-600">Ruta de Aprendizaje</a>
+                        <a href="#prompts" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-stone-600">Maestría en Prompts</a>
+                        <a href="#estrategia" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-stone-600">Estrategia</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <section class="text-center mb-24">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-stone-900">
+                Domina el Ecosistema <span class="text-orange-600">Gemini</span>
+            </h1>
+            <p class="mt-4 max-w-3xl mx-auto text-lg text-stone-600">
+                Una guía interactiva para construir, optimizar y desplegar aplicaciones de IA ('GEMs') especializadas y rentables.
+            </p>
+        </section>
+
+        <section id="ecosistema" class="mb-24 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-2">El Ecosistema Gemini</h2>
+            <p class="text-center text-stone-600 mb-12 max-w-3xl mx-auto">Para construir 'GEMs' efectivos, es crucial entender las herramientas a tu disposición. El ecosistema Gemini ofrece puntos de entrada distintos para cada fase de tu proyecto, desde la ideación hasta la producción a gran escala.</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold mb-2 text-teal-600">Google AI Studio</h3>
+                    <p class="text-stone-600">Tu sandbox para la experimentación. Prototipa y refina prompts rápidamente sin costo alguno. El punto de partida ideal para cualquier proyecto, permitiendo iterar hasta la perfección antes de escribir una sola línea de código.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold mb-2 text-teal-600">NotebookLM</h3>
+                    <p class="text-stone-600">Tu asistente de investigación personal. A diferencia de los chatbots, se basa exclusivamente en las fuentes que tú proporcionas, convirtiéndose en un experto en tu dominio de información para evitar alucinaciones y garantizar respuestas fiables.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300">
+                    <h3 class="text-xl font-semibold mb-2 text-teal-600">API de Gemini</h3>
+                    <p class="text-stone-600">La puerta de enlace para la producción. Integra el poder de Gemini en tus aplicaciones con control programático total, escalabilidad y acceso a funciones avanzadas como el modo por lotes y el almacenamiento en caché de contexto para optimizar costos.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="comparador" class="mb-24 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-2">Comparador Interactivo de Modelos</h2>
+            <p class="text-center text-stone-600 mb-8 max-w-3xl mx-auto">Elegir el modelo correcto es la decisión de optimización de costos más importante. No se trata de "bueno, mejor, óptimo", sino de seleccionar la herramienta adecuada para cada tarea. Usa este comparador para entender las fortalezas y costos de cada modelo.</p>
+            
+            <div class="flex justify-center space-x-2 mb-8">
+                <button id="btn-pro" class="model-btn bg-orange-600 text-white px-4 py-2 rounded-full font-semibold shadow-md transition-transform duration-200 hover:scale-105">2.5 Pro</button>
+                <button id="btn-flash" class="model-btn bg-white text-stone-700 px-4 py-2 rounded-full font-semibold shadow-md transition-transform duration-200 hover:scale-105">2.5 Flash</button>
+                <button id="btn-flash-lite" class="model-btn bg-white text-stone-700 px-4 py-2 rounded-full font-semibold shadow-md transition-transform duration-200 hover:scale-105">2.5 Flash-Lite</button>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <div class="chart-container">
+                    <canvas id="modelCostChart"></canvas>
+                </div>
+                <div id="model-details" class="mt-8 p-4 bg-stone-50 rounded-lg">
+                </div>
+            </div>
+        </section>
+
+        <section id="ruta" class="mb-24 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-2">Tu Ruta de Aprendizaje</h2>
+            <p class="text-center text-stone-600 mb-12 max-w-3xl mx-auto">El desarrollo de un 'GEM' robusto sigue un ciclo de vida estructurado. Sigue esta ruta para pasar de la idea a una aplicación optimizada de la manera más eficiente y rentable posible.</p>
+            <div class="relative">
+                <div class="absolute left-1/2 -translate-x-1/2 h-full w-0.5 bg-stone-200" aria-hidden="true"></div>
+                <div class="space-y-16">
+                    <div class="step relative flex items-start">
+                        <div class="flex-shrink-0 w-1/2 pr-8 text-right">
+                            <h3 class="text-xl font-semibold text-teal-600">1. Idear y Validar</h3>
+                            <p class="mt-2 text-stone-600">Usa <strong>NotebookLM</strong> para probar rápidamente la viabilidad de tu idea. Carga tus documentos y valida si un 'GEM' basado en conocimiento puede extraer el valor que necesitas antes de invertir en ingeniería.</p>
+                        </div>
+                        <div class="step-marker absolute left-1/2 -translate-x-1/2 w-10 h-10 bg-white border-2 border-stone-200 rounded-full flex items-center justify-center font-bold text-teal-600">1</div>
+                    </div>
+                    <div class="step relative flex items-start">
+                        <div class="flex-shrink-0 w-1/2 pl-8 ml-auto text-left">
+                            <h3 class="text-xl font-semibold text-teal-600">2. Prototipar y Refinar</h3>
+                            <p class="mt-2 text-stone-600">Pasa a <strong>Google AI Studio</strong>. Aquí es donde diseñas, pruebas y depuras tus prompts de forma iterativa. Perfecciona el comportamiento del modelo sin costo de API, ajustando la persona, el tono y el formato hasta que sea perfecto.</p>
+                        </div>
+                        <div class="step-marker absolute left-1/2 -translate-x-1/2 w-10 h-10 bg-white border-2 border-stone-200 rounded-full flex items-center justify-center font-bold text-teal-600">2</div>
+                    </div>
+                    <div class="step relative flex items-start">
+                         <div class="flex-shrink-0 w-1/2 pr-8 text-right">
+                            <h3 class="text-xl font-semibold text-teal-600">3. Construir e Integrar</h3>
+                            <p class="mt-2 text-stone-600">Exporta el código desde AI Studio y empieza a construir con la <strong>API de Gemini</strong>. Integra herramientas de código abierto como LangChain para RAG o n8n para automatización, usando Gemini como el cerebro de un sistema compuesto.</p>
+                        </div>
+                        <div class="step-marker absolute left-1/2 -translate-x-1/2 w-10 h-10 bg-white border-2 border-stone-200 rounded-full flex items-center justify-center font-bold text-teal-600">3</div>
+                    </div>
+                     <div class="step relative flex items-start">
+                        <div class="flex-shrink-0 w-1/2 pl-8 ml-auto text-left">
+                            <h3 class="text-xl font-semibold text-teal-600">4. Optimizar y Desplegar</h3>
+                            <p class="mt-2 text-stone-600">Aplica rigurosamente la lista de control de costos: usa el modo por lotes, el almacenamiento en caché y el modelo de menor costo posible. Despliega de forma segura, con las llamadas a la API en el backend y usando versiones de modelo ancladas para mayor fiabilidad.</p>
+                        </div>
+                        <div class="step-marker absolute left-1/2 -translate-x-1/2 w-10 h-10 bg-white border-2 border-stone-200 rounded-full flex items-center justify-center font-bold text-teal-600">4</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="prompts" class="mb-24 scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-2">Maestría en Ingeniería de Prompts</h2>
+            <p class="text-center text-stone-600 mb-12 max-w-3xl mx-auto">La calidad de tu 'GEM' depende directamente de la calidad de tus prompts. Pasa de ser un "escritor de prompts" a un "ingeniero de prompts" dominando estos patrones avanzados para controlar el comportamiento del modelo de forma predecible.</p>
+            <div class="space-y-4 max-w-4xl mx-auto">
+                <div class="accordion-item bg-white rounded-lg shadow-sm">
+                    <button class="accordion-header w-full text-left p-4 font-semibold text-lg flex justify-between items-center">
+                        Prompting de Pocas Tomas (Few-Shot)
+                        <span class="accordion-icon text-orange-600 transform transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <div class="p-4 border-t border-stone-200">
+                            <p class="text-stone-600">Esta técnica consiste en proporcionar al modelo algunos ejemplos del par entrada-salida deseado directamente en el prompt. Esto "enseña" al modelo el formato y estilo esperados, guiándolo para que genere una respuesta que siga el patrón demostrado. Es una forma extremadamente eficaz de condicionar la salida sin necesidad de un ajuste fino del modelo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item bg-white rounded-lg shadow-sm">
+                    <button class="accordion-header w-full text-left p-4 font-semibold text-lg flex justify-between items-center">
+                        Cadena de Pensamiento (Chain-of-Thought)
+                        <span class="accordion-icon text-orange-600 transform transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <div class="p-4 border-t border-stone-200">
+                            <p class="text-stone-600">Para problemas complejos, instruye explícitamente al modelo a "pensar paso a paso". Esto obliga al modelo a externalizar su proceso de razonamiento, lo que a menudo conduce a una conclusión más precisa y te permite depurar la "lógica" del modelo, similar a escribir un algoritmo en lugar de solo esperar un resultado.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item bg-white rounded-lg shadow-sm">
+                    <button class="accordion-header w-full text-left p-4 font-semibold text-lg flex justify-between items-center">
+                        Autocorrección y Bucles de Validación
+                        <span class="accordion-icon text-orange-600 transform transition-transform duration-300">+</span>
+                    </button>
+                    <div class="accordion-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <div class="p-4 border-t border-stone-200">
+                            <p class="text-stone-600">Una técnica potente para mejorar la fiabilidad. Implica un proceso de varios pasos: <strong>1. Borrador:</strong> Solicita una respuesta inicial. <strong>2. Crítica:</strong> Pide al modelo que critique su propia respuesta basándose en criterios definidos. <strong>3. Revisión:</strong> Pide una nueva respuesta mejorada basada en la crítica. Este bucle de "generar -> validar -> refinar" imita un control de calidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="estrategia" class="scroll-mt-20">
+            <h2 class="text-3xl font-bold text-center mb-2">Implementación Estratégica</h2>
+            <p class="text-center text-stone-600 mb-12 max-w-3xl mx-auto">Sintetiza tus conocimientos en un marco coherente para construir, desplegar y gestionar 'GEMs' de manera eficiente, rentable y responsable. Esta es tu lista de verificación definitiva.</p>
+            <div class="bg-white p-8 rounded-xl shadow-lg max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold mb-6 text-center">Checklist de Control de Costos y Mejores Prácticas</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <span class="text-green-500 mr-3 mt-1">✓</span>
+                        <p><strong>Dimensionar Correctamente el Modelo:</strong> Usa siempre el modelo más simple y barato que pueda realizar la tarea de manera fiable.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-green-500 mr-3 mt-1">✓</span>
+                        <p><strong>Diseñar Prompts Eficientes:</strong> Invierte tiempo en la ingeniería de prompts. Prompts claros y concisos reducen los tokens de entrada y salida.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-green-500 mr-3 mt-1">✓</span>
+                        <p><strong>Usar el Modo por Lotes (Batch Mode):</strong> Para tareas de alto volumen no urgentes, agrupa las solicitudes para obtener un descuento del 50%.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-green-500 mr-3 mt-1">✓</span>
+                        <p><strong>Aprovechar el Almacenamiento en Caché de Contexto:</strong> Para contextos largos y repetitivos, usa el cache para minimizar costos de tokens de entrada.</p>
+                    </li>
+                     <li class="flex items-start">
+                        <span class="text-green-500 mr-3 mt-1">✓</span>
+                        <p><strong>Seguridad Primero:</strong> Realiza siempre las llamadas a la API desde un backend del lado del servidor. Nunca expongas tu clave de API en el cliente.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-green-500 mr-3 mt-1">✓</span>
+                        <p><strong>Garantizar Fiabilidad:</strong> Usa versiones de modelo ancladas (ej. `gemini-2.5-pro-002`) en producción para un comportamiento predecible y consistente.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-stone-100 mt-24">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-stone-500 text-sm">
+            <p>Curso Interactivo de Maestría en Gemini. Creado para acelerar tu desarrollo de IA.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const modelData = {
+                'gemini-2.5-pro': {
+                    label: 'Gemini 2.5 Pro',
+                    inputCost: 2.50,
+                    outputCost: 15.00,
+                    description: `
+                        <h4 class="font-bold text-lg text-stone-800">Caso de Uso Ideal: Tareas de Alto Valor y Complejidad</h4>
+                        <p class="text-stone-600 mt-1">El modelo de vanguardia. Úsalo para razonamiento profundo, generación de código novedoso, análisis científico o diagnóstico de errores complejos. Su precisión y capacidades superiores justifican el costo en tareas críticas.</p>
+                    `
+                },
+                'gemini-2.5-flash': {
+                    label: 'Gemini 2.5 Flash',
+                    inputCost: 0.30,
+                    outputCost: 2.50,
+                    description: `
+                        <h4 class="font-bold text-lg text-stone-800">Caso de Uso Ideal: Alto Volumen y Baja Latencia</h4>
+                        <p class="text-stone-600 mt-1">El caballo de batalla versátil. Ofrece el mejor equilibrio entre precio y rendimiento. Perfecto para chatbots de servicio al cliente, resumen de contenido en tiempo real y agentes de IA que necesitan planificar varios pasos.</p>
+                    `
+                },
+                'gemini-2.5-flash-lite': {
+                    label: 'Gemini 2.5 Flash-Lite',
+                    inputCost: 0.10,
+                    outputCost: 0.40,
+                    description: `
+                        <h4 class="font-bold text-lg text-stone-800">Caso de Uso Ideal: Máxima Eficiencia y Rendimiento</h4>
+                        <p class="text-stone-600 mt-1">El más eficiente en costos. Optimizado para tareas simples y de muy alto rendimiento donde el costo por transacción es el factor más importante, como clasificación de datos, extracción de palabras clave o moderación de contenido a gran escala.</p>
+                    `
+                }
+            };
+
+            let selectedModel = 'gemini-2.5-pro';
+            const modelDetailsContainer = document.getElementById('model-details');
+            const modelButtons = document.querySelectorAll('.model-btn');
+            
+            const ctx = document.getElementById('modelCostChart').getContext('2d');
+            const costChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Costo de Entrada (por 1M tokens)', 'Costo de Salida (por 1M tokens)'],
+                    datasets: Object.keys(modelData).map(key => ({
+                        label: modelData[key].label,
+                        data: [modelData[key].inputCost, modelData[key].outputCost],
+                        backgroundColor: key === selectedModel ? 'rgba(249, 115, 22, 0.8)' : 'rgba(209, 213, 219, 0.8)',
+                        borderColor: key === selectedModel ? 'rgba(249, 115, 22, 1)' : 'rgba(209, 213, 219, 1)',
+                        borderWidth: 1
+                    }))
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Costo en USD ($)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(context.parsed.y);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            function updateView(modelId) {
+                selectedModel = modelId;
+                
+                modelButtons.forEach(btn => {
+                    if (btn.id === `btn-${modelId.split('-')[2] === 'pro' ? 'pro' : modelId.split('-')[2]}`) {
+                         btn.classList.remove('bg-white', 'text-stone-700');
+                         btn.classList.add('bg-orange-600', 'text-white');
+                    } else {
+                         btn.classList.remove('bg-orange-600', 'text-white');
+                         btn.classList.add('bg-white', 'text-stone-700');
+                    }
+                });
+
+                costChart.data.datasets.forEach(dataset => {
+                    const modelKey = Object.keys(modelData).find(k => modelData[k].label === dataset.label);
+                    if (modelKey === selectedModel) {
+                        dataset.backgroundColor = 'rgba(249, 115, 22, 0.8)';
+                        dataset.borderColor = 'rgba(249, 115, 22, 1)';
+                    } else {
+                        dataset.backgroundColor = 'rgba(209, 213, 219, 0.8)';
+                        dataset.borderColor = 'rgba(209, 213, 219, 1)';
+                    }
+                });
+                costChart.update();
+
+                modelDetailsContainer.innerHTML = modelData[selectedModel].description;
+            }
+
+            document.getElementById('btn-pro').addEventListener('click', () => updateView('gemini-2.5-pro'));
+            document.getElementById('btn-flash').addEventListener('click', () => updateView('gemini-2.5-flash'));
+            document.getElementById('btn-flash-lite').addEventListener('click', () => updateView('gemini-2.5-flash-lite'));
+
+            updateView(selectedModel);
+
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                const content = item.querySelector('.accordion-content');
+                const icon = item.querySelector('.accordion-icon');
+                header.addEventListener('click', () => {
+                    const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+                    
+                    accordionItems.forEach(otherItem => {
+                        otherItem.querySelector('.accordion-content').style.maxHeight = '0px';
+                        otherItem.querySelector('.accordion-icon').textContent = '+';
+                        otherItem.querySelector('.accordion-icon').classList.remove('rotate-45');
+                    });
+
+                    if (!isOpen) {
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.textContent = '-';
+                        icon.classList.add('rotate-45');
+                    }
+                });
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 80) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
